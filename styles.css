@@ -1,0 +1,321 @@
+/* =============================================================
+   K.Barros Residencial Senior — Estilos
+   Linktree-style page: animated canvas background, circular
+   logo, brand name and two cards.
+   ============================================================= */
+
+/* Reset universal: remove margens/paddings padrão e usa box-sizing
+   previsível em todos os elementos (inclui pseudo-elementos). */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Paleta de cores e variáveis reutilizáveis em todo o tema. */
+:root {
+  --gold: #936306;
+  --gold-light: #b8850d;
+  --cream: #f5f0e8;
+  --bege: #e8dfc8;
+  --bege-mid: #d4c9ae;
+  --white: #fefefe;
+  --text-dark: #3a2e18;
+  --text-mid: #6b5a3a;
+}
+
+/* Corpo: coluna centralizada, fundo branco e tipografia base 'Jost'. */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--white);
+  font-family: 'Jost', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Canvas de fundo: fixo, cobre toda a tela e fica atrás do conteúdo.
+   Não captura cliques (pointer-events: none). */
+canvas#bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Container principal do conteúdo, acima do canvas (z-index maior). */
+.page {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 52px 24px 72px;
+  width: 100%;
+  max-width: 520px;
+}
+
+/* ---------------------------------------------------------------
+   Logo circular
+   --------------------------------------------------------------- */
+
+/* Anel/moldura circular ao redor da logo. */
+.logo-ring {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 201, 174, 0.6); /* bege suave e delicado */
+  padding: 5px;
+  background: var(--white);
+  box-shadow: 0 4px 24px rgba(147, 99, 6, 0.10); /* sombra sutil */
+  margin-bottom: 40px; /* mais respiro até os cards */
+  flex-shrink: 0;
+  overflow: hidden; /* recorta a imagem com zoom para a borda ficar visível */
+}
+
+/* Imagem da logo recortada em círculo. */
+.logo-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.3); /* zoom: a logo preenche mais o círculo */
+}
+
+/* ---------------------------------------------------------------
+   Cards
+   --------------------------------------------------------------- */
+
+/* Pilha vertical de cards. */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+}
+
+/* Estilo base compartilhado pelos dois cards. */
+.card {
+  border-radius: 28px;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  border: 1.5px solid var(--bege);
+  background: var(--white);
+  transition: transform 0.32s cubic-bezier(.22, .68, 0, 1.18),
+              box-shadow 0.3s, border-color 0.3s;
+  box-shadow: 0 4px 24px rgba(147, 99, 6, 0.07);
+}
+
+/* Card 1 — "Site em produção" (informativo, sem link). */
+.card-construction {
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: linear-gradient(135deg, #fefefe 60%, #f9f4ec);
+  cursor: default;
+}
+
+/* Caixa do ícone (emoji) à esquerda do card 1. */
+.icon-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--cream);
+  border: 1.5px solid var(--bege);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.card-desc {
+  font-size: 12.5px;
+  font-weight: 300;
+  color: var(--text-mid);
+  letter-spacing: 0.04em;
+}
+
+/* Card 2 — WhatsApp.
+   DETALHE-CHAVE: a foto é o background do próprio link (<a>), com um
+   gradiente escuro por cima para legibilidade. O conteúdo fica
+   centralizado sobre a imagem via flexbox, garantindo que a foto
+   sempre cubra todo o card. */
+.card-wa {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 32px;
+  cursor: pointer;
+  background-image:
+    linear-gradient(rgba(20, 14, 4, 0.20), rgba(20, 14, 4, 0.20)),
+    url('images/foto-servico.jpg');
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  border-color: var(--bege-mid);
+  transition: transform 0.32s cubic-bezier(.22, .68, 0, 1.18), box-shadow 0.3s;
+}
+
+/* Leve elevação ao passar o mouse sobre o card de WhatsApp. */
+.card-wa:hover {
+  transform: translateY(-5px) scale(1.012);
+  box-shadow: 0 16px 48px rgba(147, 99, 6, 0.18);
+}
+
+/* Círculo translúcido em volta do ícone do WhatsApp. */
+.wa-icon {
+  width: 66px;
+  height: 66px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+/* Chamada principal (título) do card de WhatsApp. */
+.wa-cta {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.22;
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtítulo abaixo da chamada principal. */
+.wa-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.05em;
+  margin-bottom: 30px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Botão verde estilo WhatsApp. */
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25d366;
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 16px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+}
+
+/* Realce do botão quando o card é "hovered". */
+.card-wa:hover .wa-btn {
+  background: #20ba5a;
+  transform: scale(1.04);
+}
+
+/* Indicador "Online agora" com ponto pulsante. */
+.wa-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Ponto verde que pulsa indefinidamente. */
+.dot-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 0 8px rgba(37, 211, 102, 0.8);
+  animation: dpulse 2s infinite;
+}
+
+@keyframes dpulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.65);
+  }
+}
+
+/* Rodapé com o copyright. */
+.footer {
+  margin-top: 56px;
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--bege-mid);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------
+   Responsividade (telas pequenas / mobile)
+   --------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .page {
+    padding: 40px 16px 60px;
+  }
+  .brand-name {
+    font-size: 26px;
+  }
+  .wa-cta {
+    font-size: 25px;
+  }
+  .wa-btn {
+    font-size: 15px;
+    padding: 14px 28px;
+  }
+  .card-construction {
+    padding: 24px 22px;
+    gap: 16px;
+  }
+  .card-wa {
+    min-height: 340px;
+    padding: 40px 22px;
+  }
+}
